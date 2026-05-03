@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tourism Survey</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter', sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(43,108,176,0.55), rgba(43,108,176,0.55)),
+                url('https://github.com/gavrixen/WEBDEV/blob/main/sky%20bg%20v2.png?raw=true');
+    /* Changed from cover to 100% 100% to prevent zooming */
+    background-size: 100% 100%;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+.container{
+    width:780px;
+    margin:70px auto;
+    padding:45px 55px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    box-shadow:0 25px 50px rgba(0,0,0,0.25);
+}
+
+h1{
+    text-align:center;
+    font-size:44px;
+    font-weight:800;
+    color:#1f3f77;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:28px;
+    color:#2b6cb0;
+    margin-top:35px;
+    margin-bottom:5px;
+    font-weight:800;
+}
+
+label{
+    font-weight:600;
+    color:#2d3748;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:16px 18px;
+    margin-top:6px;
+    margin-bottom:18px;
+    border-radius:14px;
+    border:none;
+    font-size:16px;
+    background:#f4f7fb;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.15);
+}
+
+button{
+    padding:16px 32px;
+    border:none;
+    border-radius:14px;
+    background:#2563eb;
+    color:white;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    margin:10px;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#1e4ed8;
+}
+
+.nav{
+    text-align:center;
+    margin-top:25px;
+}
+
+.page{ display:none; }
+.active{ display:block; }
+
+p{
+    text-align:center;
+    color:#4a5568;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Tourism Survey</h1>
+    <h2>Welcome!</h2>
+    <h5 style="text-align: left;">This short survey will help improve tourism experiences.</h5>
+    <div class="nav">
+        <button onclick="nextPage(2)">Start Survey</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Tourism Questions</h1>
+
+    <label>Have you participated in tourism activities? (tours, events, seminars)</label>
+    <select required>
+        <option value="" disabled selected>-- YES or NO --</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <label>Which tourist destination did you visit?</label>
+    <input type="text">
+
+    <label>When did you visit?</label>
+    <input type="date">
+
+    <label>How did you hear about this place?</label>
+    <input type="text" placeholder="Social media, friends, ads...">
+
+    <h2>Experience Rating</h2>
+
+    <label>Overall Experience</label>
+    <select required>
+        <option value="" disabled selected>-- Select Rating --</option>
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Fair</option>
+        <option>Poor</option>
+    </select>
+
+    <label>Cleanliness</label>
+    <select required>
+        <option value="" disabled selected>-- Select Rating --</option>
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Fair</option>
+        <option>Poor</option>
+    </select>
+
+    <label>Safety</label>
+    <select required>
+        <option value="" disabled selected>-- Select Rating --</option>
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Fair</option>
+        <option>Poor</option>
+    </select>
+
+    <label>Accessibility</label>
+    <select required>
+        <option value="" disabled selected>-- Select Rating --</option>
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Fair</option>
+        <option>Poor</option>
+    </select>
+
+    <label>Friendliness of locals/staff</label>
+    <select required>
+        <option value="" disabled selected>-- Select Rating --</option>
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Fair</option>
+        <option>Poor</option>
+    </select>
+
+    <h2>Services & Facilities</h2>
+
+    <label>Are you satisfied with facilities?</label>
+    <select required>
+        <option value="" disabled selected>-- YES or NO --</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <label>Were prices reasonable?</label>
+    <select required>
+        <option value="" disabled selected>-- YES or NO --</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <label>Was signage clear and helpful?</label>
+    <select required>
+        <option value="" disabled selected>-- YES or NO --</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <div class="nav">
+        <button onclick="nextPage(1)">Back</button>
+        <button onclick="nextPage(3)">Next</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>Satisfaction & Recommendation</h1>
+
+    <label>What did you like most about the place?</label>
+    <textarea rows="3"></textarea>
+
+    <label>What did you dislike or find lacking?</label>
+    <textarea rows="3"></textarea>
+
+    <label>Would you recommend this place?</label>
+    <select required>
+        <option value="" disabled selected>-- YES or NO --</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <label>Would you visit again?</label>
+    <select required>
+        <option value="" disabled selected>-- YES or NO --</option>
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <h2>Suggestions</h2>
+
+    <label>What improvements would you suggest?</label>
+    <textarea rows="3"></textarea>
+
+    <label>Additional comments</label>
+    <textarea rows="3"></textarea>
+
+    <div class="nav">
+        <button onclick="nextPage(2)">Back</button>
+        <button onclick="submitForm()">Submit</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+function nextPage(page){
+    var pages = document.getElementsByClassName("page");
+    for(var i=0;i<pages.length;i++){
+        pages[i].classList.remove("active");
+    }
+    document.getElementById("page"+page).classList.add("active");
+}
+
+function submitForm(){
+    alert("Thank you for completing the survey!");
+}
+</script>
+
+</body>
+</html>
+

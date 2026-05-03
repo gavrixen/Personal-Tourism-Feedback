@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group 6 Survey Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Group 6</div>
+        <div class="nav-links">
+            <button id="login-trigger">Log in</button>
+        </div>
+    </nav>
+
+    <div class="main-layout">
+        <section class="hero-card">
+            <div class="hero-text">
+                <p>Tourism Students'</p>
+                <h1>Academic & Practical Experience Survey</h1>
+                <button id="signup-trigger">Sign up now</button>
+            </div>
+        </section>
+        <img src="https://github.com/gavrixen/WEBDEV/blob/main/clean%20plane.png?raw=true" class="airplane-img">
+    </div>
+
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-x" id="close-login">&times;</span>
+            <h2>Welcome back!</h2>
+            <p class="subtext">Log in to complete your survey</p>
+            <input type="text" placeholder="Student ID">
+            <input type="password" placeholder="Password">
+            <select id="role-select">
+                <option value="" disabled selected>Select Role</option>
+                <option value="Admin">Admin</option>
+                <option value="User">User</option>
+            </select>
+            <button class="action-btn" id="login-submit">LOG IN</button>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-x" id="close-signup">&times;</span>
+            <h2>Create account</h2>
+            <p class="subtext">Fill in your details to register.</p>
+            <form id="signup-form">
+                <div class="input-row">
+                    <input type="text" placeholder="First Name">
+                    <input type="text" placeholder="Last Name">
+                </div>
+                <input type="email" placeholder="Email address">
+                <input type="password" placeholder="Create password">
+                <button type="button" class="action-btn" id="finish-signup">Sign up</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>Registration successful!</h2>
+            <div class="success-icon">🎉</div>
+            <p class="subtext">Your account is ready. You can now log in to proceed.</p>
+            <button class="action-btn" id="go-to-login">Sign in</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
